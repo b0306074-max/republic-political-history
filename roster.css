@@ -1,0 +1,63 @@
+#archive[hidden], #main[hidden] { display: none; }
+.masthead { border-bottom-width: 1px; }
+.mast-content { padding-block: .9rem; }
+.mast-content h1 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.95rem); letter-spacing: .025em; }
+.era-nav, .term-nav { display: flex; gap: .45rem; overflow-x: auto; padding: .3rem 0; scrollbar-color: #a18b76 transparent; }
+.era-nav button, .term-nav button { flex: none; white-space: nowrap; }
+#archive button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.hero-frame { position: relative; margin-top: .65rem; touch-action: pan-y; overflow: hidden; border: 1px solid #b9a28a; border-radius: 5px; background: #342a23; }
+.hero-content { display: grid; grid-template-columns: 1fr; align-items: center; color: #f6eada; min-height: 280px; }
+.hero-label { padding: .15rem 1rem 1rem; text-align: center; }
+.hero-label h2 { font-size: clamp(2rem, 6vw, 3rem); margin: .18rem 0 .25rem; color: #fff7eb; letter-spacing: .07em; }
+.hero-label a { color: #efd0b0; }
+.hero-label time { color: #e7c4a4; font-variant-numeric: tabular-nums; }
+.hero-photo { display: flex; grid-row: 1; justify-content: center; align-items: center; padding: .85rem 3.25rem .3rem; margin: 0; min-width: 0; flex-direction: column; gap: .25rem; }
+.hero-photo .portrait { width: min(100%, 420px); max-height: 280px; aspect-ratio: 5 / 4; object-fit: contain; background-color: #241d19; border: 1px solid #6e5543; }
+.hero-photo figcaption { text-align: center; font-size: .75rem; color: #ead1b7; width: min(100%, 420px); }
+.hero-photo a { color: inherit; }
+.hero-arrow { position: absolute; top: 47%; z-index: 2; background: #261d19; border-color: #a38368; color: #f6eada; min-width: 38px; }
+.hero-arrow[data-shift="-1"] { left: .4rem; }
+.hero-arrow[data-shift="1"] { right: .4rem; }
+.hero-content.slide-next { animation: archive-next .24s ease-out; }
+.hero-content.slide-prev { animation: archive-prev .24s ease-out; }
+@keyframes archive-next { from { transform: translateX(7%); opacity: .45; } }
+@keyframes archive-prev { from { transform: translateX(-7%); opacity: .45; } }
+@keyframes roster-in { from { opacity: .55; transform: translateY(3px); } }
+.term-block { margin: 1rem 0; }
+.term-block h2 { font-size: 1.4rem; }
+.term-picker { display: flex; gap: .55rem; align-items: end; flex-wrap: wrap; margin-top: .5rem; }
+.term-picker select { max-width: 100%; text-overflow: ellipsis; }
+.layers { animation: roster-in .2s ease-out; }
+.gallery-section { padding: .8rem 0; border-top: 1px solid var(--line); }
+.gallery-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem .7rem; margin-bottom: .55rem; }
+.gallery-head h3 { font-size: 1.1rem; }
+.gallery-tools { display: flex; align-items: center; gap: .3rem; }
+.gallery-tools button { min-height: 32px; min-width: 35px; padding: .1rem .35rem; }
+.gallery { --tile: 105px; --rows: 3; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); grid-auto-columns: var(--tile); gap: .55rem; overflow: auto; padding: .22rem .2rem .55rem; scroll-snap-type: x proximity; }
+.gallery-standing { --tile: 210px; --rows: 1; }
+.gallery-politburo { --tile: 157px; --rows: 2; }
+.gallery-card { scroll-snap-align: start; display: block; color: var(--ink); padding: .27rem; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.gallery-card:hover { border-color: var(--accent); }
+.gallery-card .portrait { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+.gallery-card span { display: block; padding: .18rem 0; }
+.portrait { background: #e7ddcd; }
+.gallery-card.changed { border-color: #9c5346; background: #faf1e6; }
+.gallery-card small { display: block; color: #71433a; font-size: .72rem; }
+.archive-notes { margin-top: 1.25rem; }
+.archive-notes p, .archive-notes li { color: var(--muted); font-size: .91rem; margin: .35rem 0; }
+.archive-status { margin: .65rem 0; }
+.archive-member { margin-top: .8rem; }
+@media (max-width: 650px) {
+  .hero-content { grid-template-columns: 1fr; padding-top: .7rem; min-height: 0; }
+  .hero-photo { grid-row: 1; padding: 0 2.8rem; }
+  .hero-photo .portrait { max-height: 205px; }
+  .hero-label { padding: .45rem 1rem .85rem; text-align: center; }
+  .hero-label h2 { margin: .17rem 0; }
+  .hero-arrow { top: 32%; }
+  .gallery { --tile: 82px; }
+  .gallery-standing { --tile: 154px; }
+  .gallery-politburo { --tile: 118px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-content, .layers { animation: none !important; }
+}

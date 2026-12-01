@@ -339,6 +339,11 @@ async function init() {
 
   function route() {
     const [page, first, second] = location.hash.slice(1).split("/");
+    if (!page || page === "archive" || page === "member") {
+      stopPlayback();
+      for (const link of document.querySelectorAll("[data-page]")) link.removeAttribute("aria-current");
+      return;
+    }
     const oldPage = state.page;
     state.page = Object.hasOwn(renderers, page) ? page : "rank";
     if (state.page === "rank") {
