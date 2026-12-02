@@ -63,6 +63,7 @@ async function init() {
   function portrait(image, name, eager = false) {
     if (!image) return silhouette;
     return '<img class="portrait" src="' + esc(image.file) + '" alt="' + esc(name) + '" width="400" height="320" ' +
+      (image.focus ? 'data-photo-focus="' + esc(image.focus) + '" ' : "") +
       (eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"') + '>';
   }
 
@@ -125,7 +126,7 @@ async function init() {
   function gallery(key, records, previousPositions) {
     return '<section class="gallery-section" data-gallery-section="' + key + '"><div class="gallery-head"><h3>' +
       layers[key] + ' <span class="muted">· ' + records.length + ' 人</span></h3>' +
-      (records.length ? '<div class="gallery-tools"><button type="button" data-scroll="-1" aria-label="向左浏览' + layers[key] +
+      (records.length ? '<div class="gallery-tools"><span class="scroll-hint" hidden>横向浏览</span><button type="button" data-scroll="-1" aria-label="向左浏览' + layers[key] +
       '">←</button><output aria-label="浏览位置">1 / ' + records.length + '</output>' +
       '<button type="button" data-scroll="1" aria-label="向右浏览' + layers[key] + '">→</button></div>' : "") +
       '</div>' + (records.length ? '<div tabindex="0" class="gallery gallery-' + key + '" aria-label="' + layers[key] +
@@ -134,9 +135,12 @@ async function init() {
         const person = data.people[record.person];
         const old = previousPositions.get(record.person);
         const badge = previousPositions.size && old !== key ? (old ? "原属" + layers[old] : "本次进入") : "";
-        return '<a class="gallery-card' + (badge ? " changed" : "") + '" href="' + peopleLink(record.person) + '">' +
-          portrait(photosFor(record.person)[0], person.name) + '<span>' + esc(person.name) + '</span>' +
-          (badge ? '<small>' + esc(badge) + '</small>' : "") + '</a>';
+        const image = photosFor(record.person)[0];
+        return '<div class="gallery-item"><a class="gallery-card' + (badge ? " changed" : "") + '" href="' + peopleLink(record.person) + '">' +
+          portrait(image, person.name) + '<span>' + esc(person.name) + '</span>' +
+          (badge ? '<small>' + esc(badge) + '</small>' : "") + '</a>' +
+          (image ? '<a class="gallery-credit" href="' + peopleLink(record.person) + '/photo" aria-label="' +
+            esc(person.name) + '的照片署名">照片署名</a>' : '') + '</div>';
       }).join("") + '</div>' : '<p class="muted">此时点无已录成员。</p>') + '</section>';
   }
 
@@ -158,18 +162,19 @@ async function init() {
       esc(label(key)) + '</button>').join("");
     const options = nodes.map((node) => '<option value="' + node.date + '"' + (node.date === state.date ? " selected" : "") + '>' +
       node.date + ' · ' + esc(node.label) + '</option>').join("");
-    archive.innerHTML = '<nav class="era-nav" aria-label="历史时期">' +
+    archive.innerHTML = '<div class="era-index"><h2>历史时期</h2><nav class="era-nav" aria-label="历史时期">' +
       navButtons(data.order.filter((key) => key !== "transition"), "era", state.era, (key) => data.eras[key].label) +
-      navButtons(["transition"], "era", state.era, () => "1976—1978 过渡") + '</nav>' +
+      navButtons(["transition"], "era", state.era, () => "1976—1978 过渡") + '</nav></div>' +
       '<section class="hero-frame" tabindex="0" aria-label="中央主要领导人，使用左右方向键或横向滑动切换时期" data-hero>' +
+      '<div class="hero-content' + motion + '"><figure class="hero-photo"><div class="hero-image">' +
+      portrait(photo, data.people[era.person].name, true) + '</div><figcaption>' + credits(photo) + '</figcaption></figure>' +
+      '<div class="hero-label"><div class="era-caption">' + esc(era.label) + '<time>' + esc(era.period) + '</time></div><h2>' +
+      esc(data.people[era.person].name) + '</h2><div class="hero-actions"><button type="button" data-read-roster>查阅本期名录 ↓</button>' +
+      '<a href="' + peopleLink(era.person) + '">人物详情</a></div><div class="era-controls"><span>切换时期</span>' +
       '<button type="button" class="hero-arrow" data-shift="-1" aria-label="上一时期"' + (eraIndex ? "" : " disabled") + '>←</button>' +
-      '<div class="hero-content' + motion + '"><div class="hero-label"><div>' + esc(era.label) + '</div><h2>' +
-      esc(data.people[era.person].name) + '</h2><time>' + esc(era.period) + '</time><div><a href="' +
-      peopleLink(era.person) + '">人物详情</a></div></div><figure class="hero-photo">' +
-      portrait(photo, data.people[era.person].name, true) + '<figcaption>' + credits(photo) + '</figcaption></figure></div>' +
       '<button type="button" class="hero-arrow" data-shift="1" aria-label="下一时期"' +
-      (eraIndex === data.order.length - 1 ? " disabled" : "") + '>→</button></section>' +
-      '<section class="term-block"><h2>中央委员会届次</h2><nav class="term-nav" aria-label="中央委员会届次">' +
+      (eraIndex === data.order.length - 1 ? " disabled" : "") + '>→</button></div></div></div></section>' +
+      '<section class="term-block"><h2 tabindex="-1">中央委员会届次</h2><nav class="term-nav" aria-label="中央委员会届次">' +
       navButtons(era.terms, "term", state.term, (key) => data.terms[key].label) +
       '</nav><div class="term-picker"><label class="field">全会／节点<select id="archive-node">' +
       (!nodes.some((node) => node.date === state.date) ? '<option selected value="' + state.date + '">自选日期</option>' : "") +
@@ -184,6 +189,7 @@ async function init() {
       term.sources.map((source) => '<li>' + link(source.url, source.title) + '</li>').join("") +
       '</ul><p>' + esc(term.coverage) + '</p><p>时期名称用于浏览历史，人物的正式任职见各自记录。' +
       '资料只精确到月时，用月末作显示边界，人物页保留原始注记。届中变动按已录出处展示。</p></section>';
+    if (photo) archive.querySelector(".hero-image").style.setProperty("--photo-backdrop", "url(" + JSON.stringify(photo.file) + ")");
     for (const galleryElement of archive.querySelectorAll("[data-gallery]")) {
       galleryElement.addEventListener("scroll", () => galleryPosition(galleryElement), {passive: true});
       galleryPosition(galleryElement);
@@ -197,6 +203,7 @@ async function init() {
 
   function galleryPosition(element) {
     const tools = element.previousElementSibling.querySelector(".gallery-tools");
+    tools.querySelector(".scroll-hint").hidden = element.scrollWidth <= element.clientWidth + 2;
     const firstVisible = Array.from(element.children).findIndex((card) =>
       card.getBoundingClientRect().right > element.getBoundingClientRect().left + 8);
     tools.querySelector("output").textContent = (Math.max(0, firstVisible) + 1) + " / " + element.dataset.count;
@@ -224,8 +231,10 @@ async function init() {
       esc([record.reason, record.endReason].filter(Boolean).join(" · ")) + ' ' +
       record.sources.map((source, i) => link(source, "出处 " + (i + 1))).join(" ") +
       '</td></tr>').join("") + '</tbody></table></div>' +
-      (photosFor(id).length ? '<h3 class="section-block">档案照片与授权</h3><ul>' +
-      photosFor(id).map((image) => '<li>' + esc(image.title) + ' · ' + credits(image) + '</li>').join("") + '</ul>' : "") + '</article>';
+      (photosFor(id).length ? '<h3 class="section-block" id="member-photos" tabindex="-1">档案照片与授权</h3><ul>' +
+      photosFor(id).map((image) => '<li>' + esc(image.title) + ' · ' + credits(image) +
+        (image.credit ? ' · ' + (/^https?:\/\/[^\s]+$/.test(image.credit) ? link(image.credit, "原始资料") : esc(image.credit)) : '') +
+        (image.modification ? ' · ' + esc(image.modification) : '') + '</li>').join("") + '</ul>' : "") + '</article>';
   }
 
   async function route() {
@@ -249,7 +258,11 @@ async function init() {
     if (renderId !== serial) return;
     if (parts[0] === "member") {
       try { renderMember(decodeURIComponent(parts[1] ?? "")); } catch { renderMember(""); }
-      window.scrollTo(0, 0);
+      const photoHeading = parts[2] === "photo" && archive.querySelector("#member-photos");
+      if (photoHeading) {
+        photoHeading.focus({preventScroll: true});
+        photoHeading.scrollIntoView();
+      } else window.scrollTo(0, 0);
       return;
     }
     const next = parseState(parts);
@@ -271,6 +284,12 @@ async function init() {
   archive.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || !data) return;
+    if (button.hasAttribute("data-read-roster")) {
+      const heading = archive.querySelector(".term-block h2");
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: "start"});
+      return;
+    }
     if (button.dataset.shift) return shift(Number(button.dataset.shift), "[data-hero]");
     if (button.dataset.era) return select(parseState(["archive", button.dataset.era]), '[data-era="' + button.dataset.era + '"]');
     if (button.dataset.term) return select(parseState(["archive", state.era, button.dataset.term]), '[data-term="' + button.dataset.term + '"]');

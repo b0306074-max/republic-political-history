@@ -1,16 +1,18 @@
 :root {
   color-scheme: light;
-  --paper: #f5f1e8;
+  --paper: #F4F0E7;
   --panel: #fffdf8;
-  --ink: #261f19;
+  --ink: #242520;
   --muted: #65594e;
-  --line: #ddd4c5;
-  --accent: #872f32;
+  --line: #C9BFAE;
+  --accent: #813C34;
   --accent-soft: #f5e8e3;
   --up: #286653;
   --down: #8e292e;
   --serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
-  font: 16px/1.65 system-ui, "Microsoft YaHei", sans-serif;
+  --dark: #242A28;
+  --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  font: 16px/1.65 var(--sans);
   color: var(--ink);
   background: var(--paper);
 }
