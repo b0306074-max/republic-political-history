@@ -1,3 +1,13 @@
+let rosterRequest;
+export function loadRoster() {
+  rosterRequest ??= fetch("./central-roster.json").then(response => {
+    if (!response.ok) throw new Error(response.statusText);
+    return response.json();
+  });
+  return rosterRequest;
+}
+
+
 const layers = {
   standing: "中央政治局常委",
   politburo: "中央政治局其他委员",
@@ -38,6 +48,12 @@ function randomPhoto(photos, prior) {
 
 async function init() {
   const archive = document.querySelector("#archive");
+  archive.addEventListener("load", (event) => {
+    const image = event.target;
+    if (image.matches(".hero-image img")) {
+      image.closest(".hero-content").classList.toggle("is-vertical", image.naturalHeight > image.naturalWidth);
+    }
+  }, true);
   const legacy = document.querySelector("#main");
   const nav = document.querySelector("#archive-link");
   let dataPromise;
@@ -50,11 +66,7 @@ async function init() {
   let onHome = false;
   const displayedPhotos = new Map();
 
-  async function load() {
-    const response = await fetch("./central-roster.json");
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    return response.json();
-  }
+  const load = loadRoster;
 
   function photosFor(id) {
     return data.photos[data.people[id].name] ?? [];
@@ -135,7 +147,8 @@ async function init() {
         const person = data.people[record.person];
         const old = previousPositions.get(record.person);
         const badge = previousPositions.size && old !== key ? (old ? "原属" + layers[old] : "本次进入") : "";
-        const image = photosFor(record.person)[0];
+        const photos = photosFor(record.person);
+        const image = photos.find((entry) => entry.term === state.term) ?? photos.find((entry) => !entry.term);
         return '<div class="gallery-item"><a class="gallery-card' + (badge ? " changed" : "") + '" href="' + peopleLink(record.person) + '">' +
           portrait(image, person.name) + '<span>' + esc(person.name) + '</span>' +
           (badge ? '<small>' + esc(badge) + '</small>' : "") + '</a>' +
@@ -163,13 +176,12 @@ async function init() {
     const options = nodes.map((node) => '<option value="' + node.date + '"' + (node.date === state.date ? " selected" : "") + '>' +
       node.date + ' · ' + esc(node.label) + '</option>').join("");
     archive.innerHTML = '<div class="era-index"><h2>历史时期</h2><nav class="era-nav" aria-label="历史时期">' +
-      navButtons(data.order.filter((key) => key !== "transition"), "era", state.era, (key) => data.eras[key].label) +
-      navButtons(["transition"], "era", state.era, () => "1976—1978 过渡") + '</nav></div>' +
+      navButtons(data.order, "era", state.era, (key) => key === "transition" ? "华国锋过渡期" : data.eras[key].label) + '</nav></div>' +
       '<section class="hero-frame" tabindex="0" aria-label="中央主要领导人，使用左右方向键或横向滑动切换时期" data-hero>' +
       '<div class="hero-content' + motion + '"><figure class="hero-photo"><div class="hero-image">' +
       portrait(photo, data.people[era.person].name, true) + '</div><figcaption>' + credits(photo) + '</figcaption></figure>' +
-      '<div class="hero-label"><div class="era-caption">' + esc(era.label) + '<time>' + esc(era.period) + '</time></div><h2>' +
-      esc(data.people[era.person].name) + '</h2><div class="hero-actions"><button type="button" data-read-roster>查阅本期名录 ↓</button>' +
+      '<div class="hero-label"><h2>' + esc(data.people[era.person].name) + '</h2><div class="era-caption">' +
+      esc(era.label) + '<time>' + esc(era.period) + '</time></div><div class="hero-actions"><button type="button" data-read-roster>查阅本期名录 ↓</button>' +
       '<a href="' + peopleLink(era.person) + '">人物详情</a></div><div class="era-controls"><span>切换时期</span>' +
       '<button type="button" class="hero-arrow" data-shift="-1" aria-label="上一时期"' + (eraIndex ? "" : " disabled") + '>←</button>' +
       '<button type="button" class="hero-arrow" data-shift="1" aria-label="下一时期"' +
@@ -189,7 +201,6 @@ async function init() {
       term.sources.map((source) => '<li>' + link(source.url, source.title) + '</li>').join("") +
       '</ul><p>' + esc(term.coverage) + '</p><p>时期名称用于浏览历史，人物的正式任职见各自记录。' +
       '资料只精确到月时，用月末作显示边界，人物页保留原始注记。届中变动按已录出处展示。</p></section>';
-    if (photo) archive.querySelector(".hero-image").style.setProperty("--photo-backdrop", "url(" + JSON.stringify(photo.file) + ")");
     for (const galleryElement of archive.querySelectorAll("[data-gallery]")) {
       galleryElement.addEventListener("scroll", () => galleryPosition(galleryElement), {passive: true});
       galleryPosition(galleryElement);
@@ -271,7 +282,7 @@ async function init() {
     state = next;
     if (priorEra !== state.era || !wasHome || !photo) {
       const person = data.eras[state.era].person;
-      photo = randomPhoto(photosFor(person), displayedPhotos.get(person));
+      photo = randomPhoto(photosFor(person).filter((image) => !image.term), displayedPhotos.get(person));
       displayedPhotos.set(person, photo?.file);
     }
     renderArchive(priorEra);
