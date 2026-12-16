@@ -17,11 +17,12 @@ const layers = {
 };
 
 export function rosterAt(data, term, date, featured) {
-  const seen = new Set([featured]);
+  const seen = new Set();
   const result = {};
   for (const layer of Object.keys(layers)) {
     result[layer] = data.appointments.filter((record) => record.term === term && record.layer === layer &&
       record.start <= date && (!record.end || date < record.end)).filter((record) => {
+      if (record.person === featured && layer !== "standing") return false;
       if (seen.has(record.person)) return false;
       seen.add(record.person);
       return true;
