@@ -2,35 +2,31 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按历史时期、中央委员会届次及全会节点查阅中央机构名录。">
-  <title>共和国政治大明星兴衰史 · 中央机构名录</title>
-  <link rel="stylesheet" href="./history-v02.css">
-  <link rel="stylesheet" href="./roster.css">
-  <script type="module" src="./history-v02.mjs"></script>
-  <script type="module" src="./roster.mjs"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="中华风云榜 · 以历史节点查阅历代人物，浏览战国、三国、大明与共和国专区。">
+  <title>中华风云榜 · 历代风云</title>
+  <script>
+    function routeArchive() {
+      const page = location.hash.slice(1).split("/")[0];
+      const target = ["sg","library","duel"].includes(page) ? "sanguo.html" :
+        ["archive","rank","people","nodes","compare","method","member"].includes(page) ? "republic.html" : "";
+      if (target) location.replace("./" + target + location.search + location.hash);
+    }
+    routeArchive();
+    addEventListener("hashchange",routeArchive);
+  </script>
+  <link rel="stylesheet" href="fengyun.css">
+  <link rel="stylesheet" href="dynasties.css">
+  <script type="module" src="dynasties.mjs"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap mast-content">
-      <h1>共和国政治大明星兴衰史</h1>
-    <nav class="top-nav" aria-label="主导航">
-      <a href="#archive" id="archive-link">中央机构名录</a>
-      <a href="#rank" data-page="rank">排名榜</a>
-      <a href="#people" data-page="people">人物资料</a>
-      <a href="#nodes" data-page="nodes">历史节点</a>
-      <a href="#compare" data-page="compare">双人对照</a>
-      <a href="#method" data-page="method">资料与方法</a>
-    </nav>
-    </div>
-  </header>
-  <main class="wrap" id="archive" hidden>
-    <p role="status">正在加载中央机构名录…</p>
-  </main>
-  <main class="wrap" id="main">
-    <p role="status">正在加载历史资料…</p>
-    <noscript><p>此站点需要 JavaScript。<a href="./history-v02.json">下载资料 JSON</a>。</p></noscript>
-  </main>
-  <footer class="wrap footer"><span>共和国政治大明星兴衰史</span><a href="./v0.1.html">查看 v0.1 原版</a></footer>
+  <header><div class="wrap bar">
+    <a class="brand" href="#home"><b aria-hidden="true">風</b>中华风云榜</a>
+    <nav aria-label="主导航"><a href="#home">历代首页</a><a href="encounters.html">风云际会</a><a href="warring.html">战国</a><a href="sanguo.html">三国</a><a href="#ming">大明</a><a href="republic.html">共和国</a><a href="#figures">明代人物志</a><a href="#versus">双人对照</a></nav>
+    <button id="search" aria-label="搜索人物或事件"><i></i><span>搜索人物或事件</span></button>
+  </div></header>
+  <main id="stage"><noscript>请开启 JavaScript，或进入<a href="sanguo.html">三国专区</a>、<a href="republic.html">共和国专区</a>。</noscript></main>
+  <footer><div class="wrap"><a href="#home">中华风云榜</a><span>战国、明代、三国题图与肖像为 AI 艺术想象图</span><button data-about>榜单说明与史料</button></div></footer>
+  <dialog id="popup" aria-labelledby="dialog-title"></dialog>
 </body>
 </html>

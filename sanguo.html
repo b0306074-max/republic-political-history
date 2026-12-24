@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="中华风云榜 · 从汉末三国到共和国，沿历史节点查阅人物、事件与名次变动。">
+  <title>中华风云榜</title>
+  <script>
+    function openLegacyLink() {
+      if (/^#(archive|rank|people|nodes|compare|method|member)(\/|$)/.test(location.hash)) {
+        location.replace("./republic.html" + location.search + location.hash);
+      }
+    }
+    openLegacyLink();
+    addEventListener("hashchange", openLegacyLink);
+  </script>
+  <link rel="stylesheet" href="fengyun.css">
+  <script type="module" src="fengyun.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="./index.html"><b aria-hidden="true">風</b>中华风云榜</a>
+    <nav aria-label="主导航">
+      <a href="#home">三国首页</a><a href="#sg">三国专区</a><a href="republic.html">共和国专区</a><a href="#library">三国人物志</a><a href="#duel">双人对照</a>
+    </nav>
+    <button id="search" aria-label="搜索三国人物或事件"><i></i><span>搜索人物或事件</span></button>
+  </div></header>
+  <main id="stage"><noscript>请开启 JavaScript 浏览榜单，或<a href="republic.html">进入共和国专区</a>。</noscript></main>
+  <footer><div class="wrap"><a href="./index.html">返回历代首页</a><span>三国题图与肖像为 AI 艺术想象图</span><button data-info>榜单说明与史料</button></div></footer>
+  <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
+

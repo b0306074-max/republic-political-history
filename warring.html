@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>战国风云 · 七雄逐鹿 | 中华风云榜</title>
+<link rel="stylesheet" href="fengyun.css"><link rel="stylesheet" href="warring.css">
+<script type="module" src="warring.mjs"></script></head><body>
+<header><div class="wrap bar"><a class="brand" href="index.html#home/war"><b>風</b>中华风云榜</a>
+<nav><a href="index.html">历代首页</a><a href="#atlas" aria-current="page">战国风云</a><a href="#board">人物榜</a><a href="#people">人物志</a><a href="#travel">游士行迹</a></nav>
+<button id="search" aria-label="检索人物或事件"><i></i><span>搜索人物或事件</span></button></div></header>
+<main><section class="cover war"><div class="wrap"><div class="kicker">战国风云 <span>前 475 — 前 221</span></div>
+<h1>七雄逐鹿</h1><p>从三家分晋到秦并六国，看七雄兴衰与人物进退。</p>
+<div class="actions"><a class="primary" href="#atlas">看七国形势　↓</a><a class="secondary" href="#people">战国人物志　↗</a></div></div></section>
+<div class="wrap"><section id="atlas"><div class="heading"><h2>七国形势</h2><button id="play">▷　自动推演</button></div>
+<div class="time"><button id="prev" aria-label="上一事件">←</button><select id="event" aria-label="纪年事件"></select><button id="next" aria-label="下一事件">→</button><input type="range" min="0" id="slider" aria-label="拖动浏览事件"></div>
+<div id="epochs"></div>
+<div class="spread"><div><div id="map"><canvas></canvas><div id="pins"></div></div>
+<small>点国名筛选下方榜单。圆点标都邑或据点，朱圈标事件地。<br>今海岸、河流仅供定位，未画疆界。地理底图取自 <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth ↗</a></small></div>
+<div id="story" aria-live="polite"></div></div></section>
+<section id="board"><div class="heading"><h2>战国风云榜</h2><select id="country" aria-label="按国家筛选"></select></div><div id="tabs"></div><div id="list"></div></section>
+<section id="travel"><div class="heading"><h2>游士行迹</h2><small>选读十六人</small></div><p>从故里、游历到仕宦，点姓名查看所涉事件与列传。途经一国不一定在该国任职。</p><div id="routes"></div></section>
+<section id="people"><div class="heading"><h2>战国人物志</h2><span id="total"></span></div><input type="search" id="query" placeholder="输入姓名、别称、国名或事件" aria-label="查人物志"><div id="directory"></div></section>
+<section id="method"><h2>读榜与史料</h2><p>以公元前纪年，采用前475年起点。跨年事件取代表年，部分游说、任官与变法年份为约数。各篇纪年、人名及苏秦行迹有异说。卷号指向《史记》相关篇章，供查阅线索。人物小传按活动地域归类。</p>
+<p>形势分期为编辑概括，三家受封前以氏族名标记。都邑迁移示意取近似年份，覆亡当年按年末状态展示。榜单只统计本站收录事件，同一人同一事件计一次。角色按事件中的主要作用归类，非官衔考证。</p></section></div></main>
+<footer><div class="wrap"><a href="index.html#home/war">← 历代首页</a><span>战车题图为 AI 艺术想象图</span><a href="#method">榜单说明与史料</a></div></footer>
+<dialog id="popup" aria-labelledby="dt"></dialog></body></html>

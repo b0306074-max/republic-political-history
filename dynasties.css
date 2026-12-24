@@ -1,0 +1,99 @@
+.cover.ming,.strip.ming { background-image:url(palace.webp); background-position:center 54% }
+.cover .wrap { padding-block:clamp(48px,5vw,82px) }
+.cover p { max-width:26em }
+.cover.prc { background:#242a28 url(portraits/mao-4.jpg) 90% center / auto 100% no-repeat; color:white }
+.prc .kicker,.prc p { color:#f8ead3 }
+.prc .secondary { background:var(--paper); color:var(--ink) }
+.era-block { padding:32px 0 28px; border-bottom:1px solid var(--line) }
+.era-block small { color:var(--muted); font-size:13px }
+.eras { display:grid; grid-template-columns:repeat(9,1fr); margin-top:20px; gap:8px }
+.eras button { padding:8px 0; font:600 17px/1.6 var(--song); color:#666356; border:1px solid #dfd8c8; border-radius:3px }
+.eras .available { color:var(--red); border-color:#bd8c78; background:#f8ede2 }
+.eras button:hover { border-color:var(--red) }
+.eras button[aria-pressed=true] { background:var(--red); color:white; border-color:var(--red) }
+.showcase { padding:28px 0 40px }
+.founder { background-image:url(founding.webp) }
+.cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.card .face { align-self:center }
+.strip.ming { background-position:50% 42% }
+.controls #reign { flex:0 0 110px }
+.controls #event { max-width:430px }
+.timeline time { display:inline-block }
+.timeline a { display:flex; align-items:baseline }
+.context { margin:17px 0; background:#f1e9d9; display:grid; grid-template-columns:1fr 2fr; gap:20px; padding:18px 22px; border-left:3px solid #a57549 }
+.context div+div { padding-left:22px; border-left:1px solid #d3c4ac }
+.context strong { font:700 23px/1.5 var(--song); display:block; margin:4px 0 }
+.context small,.context span { font-size:14px; color:#65594d }
+.tabs { gap:22px; margin-bottom:12px; flex-wrap:wrap; row-gap:0 }
+.row b { font-size:18px }
+.row strong { overflow-wrap:anywhere }
+.row strong .face,.row strong .monogram { width:38px }
+.row span { overflow-wrap:anywhere }
+.library .persons button { overflow-wrap:anywhere }
+#results h3 { margin:18px 0 10px }
+.modal-head h2 { font-size:23px }
+@media(max-width:1050px){
+  .cover.ming,.strip.ming { background-image:linear-gradient(90deg,#faedd8e6,transparent 72%),url(palace.webp) }
+  .cover.prc { background-image:linear-gradient(90deg,#242a28 10%,transparent 95%),url(portraits/mao-4.jpg) }
+  .cover p { max-width:21em }
+  .eras { grid-template-columns:repeat(6,1fr) }
+  .split { grid-template-columns:188px minmax(0,1fr) }
+  .context { gap:10px; padding:14px }
+  .context div+div { padding-left:14px }
+}
+@media(max-width:800px){
+  .cards,.split { grid-template-columns:minmax(0,1fr) }
+  .cover .wrap { padding-block:36px }
+  .era-block { padding:22px 0 }
+  .eras { margin-top:14px; gap:6px }
+  .eras button { font-size:15px }
+  .showcase { padding:22px 0 }
+  .context small,.context span { font-size:12px }
+  .context strong { font-size:19px }
+  .section-title { gap:10px }
+  .section-title button { flex:none }
+  .tabs { gap:0 15px; font-size:14px }
+  .controls #reign { flex-basis:88px }
+  .row b { font-size:15px }
+}
+@media(max-width:560px){
+  .cover.ming,.cover.sg { background-size:auto 65%; background-position:74% bottom; background-repeat:no-repeat }
+  .cover.ming { background-image:url(palace.webp) }
+  .cover .wrap { padding:22px 0 17px }
+  .cover p { margin-bottom:153px; max-width:100%; font-size:13px }
+  .cover.prc { background-position:center 35%; background-size:cover }
+  .prc:before { background:linear-gradient(#111c18d9,transparent 60%,#111c18a8) }
+  .prc p { color:white }
+  .cover h1 { font-size:48px }
+  .eras { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .eras button { font-size:14px }
+  .eras button { min-height:40px; padding:5px 0 }
+  .era-block small { font-size:11px }
+  .section-title h2 { font-size:22px }
+  .actions { display:flex; gap:8px }
+  .actions a { margin:0; padding:10px 12px; font-size:13px }
+  .controls { display:grid; grid-template-columns:82px 1fr 1fr 1fr; gap:7px; padding:12px 0 }
+  .controls #event { grid-column:2/-1; grid-row:1; width:100% }
+  .controls button { grid-row:2 }
+  #play { grid-column:3/-1 }
+  .context { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); padding:12px; gap:6px }
+  .context div+div { padding-left:10px }
+  .context strong { font-size:18px }
+  .tabs button { padding:8px 0 }
+  .row { grid-template-columns:14% 23% 45% 18% }
+  .row strong { padding-right:6px }
+  .row b { font-size:14px }
+  .card .face,.card .monogram { width:104px }
+  .cardText { min-width:0; overflow-wrap:anywhere }
+  .cardText { padding:10px 16px }
+  .strip.ming { background-position:60% center }
+}
+
+.cover.war{background-image:url(chariot.webp);background-position:center 52%}
+.cover.war p{max-width:22em}
+@media(max-width:760px){.cover.war{background-image:linear-gradient(90deg,#f4e6ceeb,transparent 96%),url(chariot.webp);background-position:62% center}.cover.war p{max-width:16em}.cover.war .wrap{padding-block:34px}.cover.war h1{font-size:50px}.cover.war .actions a{padding:10px 12px;font-size:14px}}
+
+
+/* 新增风云际会后，小屏使用两行导航 */
+@media(max-width:1170px){header .bar{flex-wrap:wrap;padding-top:14px}header nav{order:3;width:100%;justify-content:space-between;gap:0}header nav a{padding:12px 0}}
+@media(max-width:620px){header nav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:8px}header nav a{font-size:14px;padding:7px 0}}

@@ -1,0 +1,103 @@
+body{background:#f7f3ea}
+#start{background:#202e2b;position:relative;isolation:isolate;color:#fff9e9;overflow:hidden}
+#start:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#21312d40,#19272477),repeating-linear-gradient(90deg,#fff1cc08 0 1px,transparent 1px 76px),repeating-linear-gradient(#fff1cc08 0 1px,transparent 1px 76px)}
+#backdrop{position:absolute;width:100%;height:100%;z-index:-2;fill:#475349;stroke:#cbb991;stroke-width:.06;opacity:.55}
+.scene,.comparison,.network,.duo{display:grid;gap:4%;grid-template-columns:1fr 1fr}
+.scene{grid-template-columns:1fr 2fr 1fr;text-align:center;align-items:center;padding:55px 0;max-width:1060px}
+.portrait img{width:89%;aspect-ratio:4/5;object-fit:cover;display:block;margin:0 auto 20px;filter:grayscale(1) sepia(.24);outline:1px solid #d1bd93;outline-offset:5px}
+.portrait strong{font: bold 30px var(--song);display:block}
+.portrait span,.eyebrow,.year{color:#e5c99a}
+.portrait span{font:16px/2 Georgia;letter-spacing:.1em}
+#start button:hover{color:#ffdfae}
+.year{font:clamp(70px,7vw,104px)/1.1 Georgia}
+.eyebrow{letter-spacing:.16em;font-size:15px}
+.caption h1{font-size:clamp(27px,3.05vw,44px);margin:10px 0 18px}
+.caption p{line-height:1.9;max-width:26em;margin:0 auto 25px;color:#f1eadb}
+.footnote{margin-left:18px;font-size:14px}
+.credit,small,.record span,.evidence a,#sources a,#sources p{font-size:14px;color:#676254}
+.credit{font-size:12px;padding:12px 0;text-align:right}
+#explore,#themes,#sources{margin:30px 0 48px;scroll-margin-top:16px}
+.head,#tools,.switch,#modes,#topics,.record{display:flex;align-items:center;flex-wrap:wrap}
+.head{justify-content:space-between;border-bottom:1px solid #afa48f;gap:10px;padding-bottom:12px}
+h2{font-size:30px}h3{font-size:22px;margin:10px 0}
+#modes button,#topics button,.switch button,#playback,#more{padding:9px 17px}
+button[aria-pressed=true]:not([data-city]),#playback{background:#873a2c;color:white}
+#tools,.switch,#topics{gap:10px;margin:20px 0}
+select,#q,.switch button,#more{border:1px solid #cfc1ab;padding:8px 14px;background:#fffcf4}
+select{min-width:138px}
+#q{width:100%;margin-bottom:10px}
+#display p,.evidence p,#sources p{font-size:15px;line-height:1.85;margin:12px 0;color:#575449}
+.record{width:100%;text-align:left;border-top:1px solid var(--line);padding:13px 4px;gap:12px}
+.record b{flex:1;min-width:90px;font-weight:500}
+.record[aria-pressed=true] span{color:white}
+.name{background:#ebe5d7;margin:3px;padding:7px 12px;font: bold 17px var(--song)}
+.cross{padding:8px 0 20px}
+.cross p{margin:0!important}
+.cross .link{font-size:14px}
+.duo{border-top:1px solid #ada18f;margin-top:16px;padding-top:12px}
+.evidence{padding:14px 0;border-top:1px solid var(--line)}
+.evidence a,#bibliography a{display:block;padding:5px 0;color:var(--red)}
+#bibliography{columns:2}
+.network{grid-template-columns:1.32fr 1fr}
+.web,#geo{position:relative;background:#ede5d4;aspect-ratio:1.55;overflow:hidden}
+.web svg,#globe{position:absolute;width:100%;height:100%;inset:0}
+.web line{stroke:#944833;stroke-width:.42}
+.web .shared{stroke:#566455;stroke-dasharray:2 1}
+.web .parallel{stroke:#91866d;stroke-dasharray:.4 1.1}
+.web button{position:absolute;transform:translate(-50%,-50%);padding:8px 12px;background:#fffaf0;font:bold 18px var(--song);border:1px solid #b5a890}
+.web .hub{left:50%;top:50%;background:#283e35;color:white}
+#geo{background:#c6d8d4}
+#globe{fill:#f2e8cf;stroke:#baa97f;stroke-width:.16;touch-action:none;cursor:grab}
+#route{fill:none;stroke:#93412f;stroke-dasharray:1 .55;stroke-width:.55}
+#markers button{position:absolute;width:13px;height:13px;background:#2c473d;border:2px solid white;transform:translate(-50%,-50%);border-radius:50%}
+#markers span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:#fffcf1;padding:1px 5px}
+#markers [data-city="延安"] span{left:auto;right:12px;bottom:-2px;transform:none}
+#markers [data-city="武汉"] span,#markers [data-city="广州"] span{left:auto;right:12px;bottom:-12px;transform:none}
+#markers [data-city="上海"] span,#markers [data-city="台北"] span{left:14px;bottom:-9px;transform:none}
+#markers button[aria-pressed=true],#markers [aria-pressed=true] span{color:white;background:#983624;z-index:2}
+.zoom{position:absolute;bottom:8px;left:8px;background:var(--paper);z-index:3}
+.zoom button{padding:6px 12px;font-size:14px}
+#tick{accent-color:var(--red);flex:1;min-width:90px}
+#stamp{font-variant-numeric:tabular-nums}
+#eventlist{margin-top:22px}
+#matches{margin-top:12px}
+@media(max-width:950px){
+.scene{gap:3%;padding:42px 0}
+.caption p{font-size:14px}
+.portrait strong{font-size:23px}
+.network,.comparison,.duo{grid-template-columns:1fr;gap:18px}
+#bibliography{columns:1}
+}
+@media(max-width:720px){
+.scene{grid-template-columns:1fr 1fr;gap:18px;padding:27px 0}
+.caption{display:contents}
+.eyebrow,.year,.caption h1,.caption p{grid-column:1/-1}
+.eyebrow,.year,.caption h1{order:-2}
+.year{font-size:58px;margin:-14px 0}
+.caption h1{margin:0;font-size:27px}
+.portrait{order:-1}
+.portrait img{max-width:115px;margin-bottom:12px}
+.portrait span{font-size:12px}
+.caption p{margin:-6px auto 0}
+.caption .primary{padding:10px 4px;font-size:14px}
+.footnote{margin:0}
+.credit{text-align:left;line-height:1.9}
+h2{font-size:25px}
+nav a{font-size:13px}
+#modes{width:100%}
+#modes button{flex:1;padding:10px 0;font-size:14px}
+#tools{gap:6px}select{min-width:0;flex:1}
+#topics button,.switch button{padding:8px 9px;font-size:14px}
+.record{font-size:14px;gap:6px}.record span,.record small{font-size:12px}
+.web,#geo{aspect-ratio:1.05}
+.web button{font-size:15px;padding:8px}
+#tools:has(#tick) select{flex-basis:60%}
+#markers span{font-size:11px;padding:1px 2px}
+#markers [data-city="北京"] span{bottom:8px}
+#markers [data-city="广州"] span,#markers [data-city="台北"] span{bottom:-18px}
+#markers [data-city="武汉"] span{bottom:-10px}
+#markers [data-city="延安"] span{bottom:0}
+}
+
+.web button{white-space:nowrap}
+@media(max-width:720px){.web button{font-size:14px;padding:9px 6px}.credit a{display:inline-block}}
