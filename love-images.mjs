@@ -93,7 +93,8 @@ export const loveImages={
     "love-portraits/58.png",
     "https://commons.wikimedia.org/wiki/File:Deng_Pufang_05.png",
     "Reagan Library (White House Television Office)",
-    "Public domain CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"
+    "Public domain CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0/"
   ],
   "赵元任": [
     "love-portraits/62.jpg",
@@ -104,6 +105,60 @@ export const loveImages={
   "宋美龄": [
     "love-portraits/65.jpg",
     "https://commons.wikimedia.org/wiki/File:Soong_May-ling_giving_a_special_radio_broadcast.jpg",
+    "摄影者未详",
+    "Public domain"
+  ],
+  "王震": [
+    "love-portraits/101.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wangzhen1955.jpg",
+    "chinese government",
+    "Public domain"
+  ],
+  "萧克": [
+    "love-portraits/102.jpg",
+    "https://commons.wikimedia.org/wiki/File:Xiaoke1955.jpg",
+    "Chinese government",
+    "Public domain"
+  ],
+  "瞿独伊": [
+    "love-portraits/109.jpg",
+    "https://commons.wikimedia.org/wiki/File:Qu_Duyi_at_the_Founding_Ceremony_of_the_People's_Republic_of_China.jpg",
+    "摄影者未详",
+    "Public domain"
+  ],
+  "瞿秋白": [
+    "love-portraits/121.jpg",
+    "https://commons.wikimedia.org/wiki/File:Qu_Qiubai.JPG",
+    "摄影者未详",
+    "Public domain"
+  ],
+  "杨之华": [
+    "love-portraits/122.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yang_Zhihua.jpg",
+    "摄影者未详",
+    "Public domain"
+  ],
+  "毛岸青": [
+    "love-portraits/124.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mao_Anqing_2.jpg",
+    "摄影者未详",
+    "Public domain"
+  ],
+  "刘思齐": [
+    "love-portraits/125.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Liu_Songlin.jpeg",
+    "摄影者未详",
+    "Public domain"
+  ],
+  "蹇先佛": [
+    "love-portraits/128.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jian_Xianfo.jpg",
+    "《党的女儿 时代楷模》展览图片",
+    "Public domain"
+  ],
+  "毛岸英": [
+    "love-portraits/131.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mao_Anying.jpg",
     "摄影者未详",
     "Public domain"
   ]

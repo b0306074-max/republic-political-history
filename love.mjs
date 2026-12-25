@@ -8,14 +8,14 @@ const pictures={...faces,...cityImages,...loveImages};
 const names=[...new Set(ties.flatMap(e=>[e.a,e.b]))].sort((a,b)=>a.localeCompare(b,'zh'));
 const links=n=>ties.filter(e=>e.a===n||e.b===n);
 const other=(e,n)=>e.a===n?e.b:e.a;
-const relation=(e,n)=>e.b===n?e.label:({父亲:'子女',母亲:'子女',继母:'继子',老师兼证婚人:'学生',证婚人:'新人',婚礼来宾:'新人',引荐人:'获引荐'}[e.label]||e.label);
+const relation=(e,n)=>e.b===n?e.label:({父亲:'子女',母亲:'子女',继母:'继子',老师兼证婚人:'学生',证婚人:'新人',婚礼来宾:'新人',引荐人:'获引荐',继父:'继女',姨父:'外甥女',姨母:'外甥女',发报道喜:'收到贺电',安排播报:'受托播报',联欢会抱过:'联欢会相遇'}[e.label]||e.label);
 const source=i=>`<a class="source" href="${bibliography[i][1]}" target="_blank" rel="noopener">${bibliography[i][0]} ↗</a>`;
 const photo=n=>pictures[n]?`<img src="${pictures[n][0]}" alt="">`:`<i>${n[0]}</i>`;
 const person=n=>`<button class="person" data-name="${n}">${n}</button>`;
 const num=n=>String(n+1).padStart(2,'0');
 const options=names.map(n=>`<option>${n}</option>`).join('');
 $('from').innerHTML=$('to').innerHTML=options;
-$('from').value='宋美龄';$('to').value='金维映';
+$('from').value='贺捷生';$('to').value='邓小平';
 $('counts').textContent=`收录 ${names.length} 人 · ${ties.length} 条关系　查看史料与照片出处`;
 $('sources').innerHTML=bibliography.map((_,i)=>source(i)).join('')+Object.keys(pictures).filter(n=>names.includes(n)).map(n=>{
  const [,url,by,license,terms]=pictures[n];
@@ -33,7 +33,7 @@ function path(){
  $('result').textContent='目前没有查到相连的记录。';
 }
 $('route').onsubmit=e=>{e.preventDefault();path()};path();
-let chapter=0,step=0,center='',page=0,filter='',zoom=1,x=0,y=0;
+let chapter=3,step=0,center='',page=0,filter='',zoom=1,x=0,y=0;
 const board=$('world'),vp=$('viewport');
 function transform(){board.style.transform=`translate(${x}px,${y}px) scale(${zoom})`}
 function reset(){zoom=1;x=y=0;transform()}
@@ -66,7 +66,7 @@ function draw(nodes,edges){
  let lines='',labels='';
  for(const [a,b,title,kind] of edges){
   const [u,v]=pt(a),[s,t]=pt(b),color=colors[kind];
-  const shift=!center&&chapter===0&&a===0&&b===3?-.155*w:0;
+  const shift=!center&&(chapter===0||chapter===6)&&a===0&&b===3?-.155*w:0;
   const left=(u+s)/2+shift,top=(v+t)/2+(shift?29:0);
   lines+=`<path d="M${u} ${v} Q${(s+u)/2+2*shift} ${(v+t)/2} ${s} ${t}" fill="none" stroke="${color}" stroke-width="1.6" ${title==='曾婚'?'stroke-dasharray="5 4"':''}/>`;
   labels+=`<span class="edge" style="left:${left}px;top:${top}px;color:${color}">${title}</span>`;
@@ -77,10 +77,15 @@ function story(){
  const c=chapters[chapter],steps=c.steps,[year,title,copy,ref]=steps[step],last=step===steps.length-1;
  $('edition').textContent=`风云情网　／　第 ${num(chapter)} 卷`;
  $('title').textContent=c.title;
- const positions=chapter===0?[[50,16],[16,53],[84,53],[50,83]]:[[50,16],[15,50],[85,50],[50,84],[15,chapter===1?15:84],[85,chapter===1?15:84]];
+ vp.classList.toggle('threeRows',chapter===3||chapter===5);
+ const positions=c.positions??(chapter===0?[[50,16],[16,53],[84,53],[50,83]]:[[50,16],[15,50],[85,50],[50,84],[15,chapter===1?15:84],[85,chapter===1?15:84]]);
  const active=new Map();
  steps.slice(0,step+1).flatMap(s=>s[4]).forEach(e=>active.set(e.slice(0,2),e.slice(2)));
  const nodes=c.cast.map((n,i)=>[[...active.keys()].some(k=>k.includes(i))?n:null,...positions[i]]);
+ if(c.positions&&!step){
+  const ids=nodes.flatMap(([n],i)=>n?[i]:[]);
+  if(ids.length===2)ids.forEach((k,i)=>{nodes[k]=[c.cast[k],i?73:27,i?61:39]});
+ }
  if(!chapter&&!step){nodes[0]=['金维映',72,37];nodes[1]=['邓小平',28,63]}
  draw(nodes,[...active].map(([ij,label])=>{
  const [a,b]=[...ij].map(Number);
@@ -98,6 +103,7 @@ function quiz([q,answer,b,c,ref]){
  document.querySelectorAll('.answer').forEach(el=>el.onclick=()=>{$('feedback').innerHTML=(el.textContent===answer?'答对了！':'答案是'+answer+'。')+source(ref)});
 }
 function focusMap(){
+ vp.classList.remove('threeRows');
  const all=links(center),list=all.filter(e=>!filter||filter===e.kind),size=4;
  const part=list.slice(page*size,page*size+size);
  $('edition').textContent='人物关系　／　跨年代';$('title').textContent=center+'的关系图';
@@ -111,11 +117,11 @@ function focusMap(){
 }
 function render(){
  reset();
- $('tabs').innerHTML=chapters.map((c,i)=>`<button aria-label="${c.tab}" data-tab="${i}" aria-pressed="${i===chapter&&!center}">${num(i)}　${c.tab}</button>`).join('');
+ $('tabs').innerHTML=[3,4,5,6,0,1,2].map(i=>{const c=chapters[i];return `<button aria-label="${c.tab}" data-tab="${i}" aria-pressed="${i===chapter&&!center}">${num(i)}　${c.tab}</button>`}).join('');
  if(center)focusMap();else story();
 }
 function select(i){chapter=i;step=0;center='';render()}
-$('random').onclick=()=>select((chapter+1+Math.floor(Math.random()*2))%3);
+$('random').onclick=()=>select((chapter+1+Math.floor(Math.random()*(chapters.length-1)))%chapters.length);
 function profile(n){
  const card=$('card'),p=pictures[n];
  card.innerHTML=`<button id="close" aria-label="关闭">×</button>${photo(n)}<h2>${n}</h2>
