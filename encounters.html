@@ -1,22 +1,32 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>风云际会 · 人物关系地图 | 中华风云榜</title>
-<link rel="stylesheet" href="fengyun.css"><link rel="stylesheet" href="encounters.css"><script type="module" src="encounters.mjs"></script></head>
-<body>
-<header><div class="wrap bar"><a href="index.html" class="brand"><b>風</b>中华风云榜</a><nav><a href="index.html">历代首页</a><a href="#start" aria-current="page">风云际会</a><a href="#explore">人物地图</a><a href="#themes">专题索引</a><a href="#sources">史料</a></nav><button id="search" aria-label="检索人物与地点"><i></i><span>搜索人物或地点</span></button></div></header>
+<title>风云际会 · 城市与六地人物群像 | 中华风云榜</title>
+<link rel="stylesheet" href="fengyun.css"><link rel="stylesheet" href="encounters.css"><link rel="stylesheet" href="city.css"><script type="module" src="encounters.mjs"></script></head>
+<body id="top">
+<header><div class="wrap bar"><a href="index.html" class="brand"><b>風</b>中华风云榜</a><nav><a href="index.html">历代首页</a><a id="citiesNav" href="#city/yanan">城市群像</a><a id="placesNav" href="#place/moscow">六地群像</a><a href="#explore">人物地图</a><a href="#themes">专题索引</a><a href="love.html">风云情网</a><a href="#sources">史料</a></nav><button id="search" aria-label="检索人物与地点"><i></i><span>搜索人物或地点</span></button></div></header>
 <main>
-<section id="start"><svg id="backdrop" aria-hidden="true"></svg><div class="wrap scene">
-<button class="portrait" data-person="邓小平"><img src="portraits/deng-1.jpg" alt=""><strong>邓小平</strong><span>1904 — 1997</span></button>
-<div class="caption"><div class="eyebrow">风云际会　 /　 莫斯科</div><div class="year">1926</div><h1>同在莫斯科中山大学</h1>
-<p>蒋经国于 1925 年入学。1926 年 1 月，邓小平领到学生证。两人平日不同班，专题课上却曾同组讨论。</p>
-<button data-pair="邓小平,蒋经国" class="primary">查看两人的交集　↓</button><button class="footnote" data-evidence="9,10">史料依据 ↗</button></div>
-<button class="portrait" data-person="蒋经国"><img src="encounter-chiang.jpg" alt=""><strong>蒋经国</strong><span>1910 — 1988</span></button>
-</div></section>
-<div class="wrap credit">两图均为后期肖像　·　<a href="https://commons.wikimedia.org/wiki/File:Deng_Xiaoping_(cropped).jpg">邓小平 / 作者未详，公有领域 ↗</a>　<a href="https://www.president.gov.tw/Page/85">蒋经国 / 总统府，国史馆提供 ↗</a>　<a href="https://commons.wikimedia.org/wiki/File:蔣經國總統_1.jpg">开放授权 ↗</a></div>
+<section id="cityPanel" hidden>
+<div class="wrap" id="cityTabs" role="group" aria-label="切换城市"></div>
+<div class="cityBanner"><div class="wrap" id="cityIntro"></div></div>
 <div class="wrap">
+<div id="cityControls">
+<label>年份<select id="cityYear"></select></label>
+<label>人物类别<select id="cityCat"></select></label>
+<label>场所或机构<select id="cityPlace"></select></label>
+<button class="link" data-clear>清除筛选</button>
+</div>
+<div class="head"><h2 id="cityTitle" aria-live="polite"></h2><span id="filterNote"></span></div>
+<p class="method"><span id="cityTotals"></span>。仅列有记录的年份，含任职和参会名单。按姓名去重，肖像摄于不同时期。</p>
+<button class="link" id="toRed" data-site="redhall">进入北大红楼群像 →</button>
+<div id="cityPeople"></div><div id="cityHistory"></div>
+</div></section>
+<section id="start"><div class="wrap" id="places" role="group" aria-label="选择历史地点"></div>
+<div class="placeCover"><svg id="backdrop" aria-hidden="true"></svg><div class="wrap" id="overview"></div></div></section>
+<div class="wrap">
+<div id="group"></div><section id="discover"><div class="head"><h2>意外的交集</h2><button id="expand" class="link" aria-controls="stories"></button></div><div id="stories"></div></section>
 <section id="explore"><div class="head"><h2>人物关系地图</h2><div id="modes"></div></div>
 <div id="tools"></div><div id="display"></div></section>
 <section id="themes"><div class="head"><h2>专题索引</h2><small id="counts"></small></div><div id="topics"></div><div id="catalog"></div></section>
 <section id="sources"><h2>读图与史料</h2><p>收录范围限于下列资料中的部分人物与经历。实线表示有具体互动记载，虚线表示同校、同会或同届等共同记录。浅色点线仅表示同城同年有记录，无法证明曾见面。连接数不衡量亲疏。</p><p>地图使用 <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> 现代海岸线。圆点定位至城市，年代取事件年或注明的代表年。轨迹线依次连接收录地点，不还原实际交通路线。</p><div id="bibliography"></div></section>
-</div></main><footer><div class="wrap"><a href="index.html">← 历代首页</a><a href="#start">返回首屏 ↑</a></div></footer><dialog id="popup" aria-labelledby="dialog-title"></dialog>
+</div></main><footer><div class="wrap"><a href="index.html">← 历代首页</a><a href="#top">返回首屏 ↑</a></div></footer><dialog id="popup" aria-labelledby="dialog-title"></dialog>
 </body></html>

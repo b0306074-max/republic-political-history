@@ -1,0 +1,71 @@
+[hidden]{display:none!important}
+#cityTabs{display:flex;gap:8px;padding:13px 0}
+#cityTabs button{font:bold 23px var(--song);padding:11px 26px;border:1px solid var(--line)}
+#cityTabs span{font:16px Georgia;margin-left:14px}
+.cityBanner{background:#212f2b;color:#fffaf0}
+#cityIntro{display:grid;grid-template-columns:42% 58%;align-items:center}
+.cityText{padding:32px 30px 32px 0}
+.cityText h1{font: bold clamp(54px,5vw,72px)/1.2 var(--song);margin:12px 0}
+.cityText p{line-height:1.9;font-size:16px;color:#f4efe4;max-width:27em}
+.cityText button{margin:18px 16px 0 0;color:#efd3a7;font-size:14px;border-bottom:1px solid #ac9574}
+.cityText button:hover,#cityIntro a:hover{color:white}
+#cityIntro figure{margin:0;display:grid;justify-items:center;background:#19231f}
+#cityIntro img{width:100%;height:clamp(300px,25vw,370px);object-fit:cover;object-position:50% 43%}
+#cityIntro figcaption{padding:7px 12px;font-size:12px;color:#e9dfc8;text-align:center}
+#cityIntro a{border-bottom:1px solid #aa9876}
+#cityControls{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;align-items:end;gap:18px;padding:24px 0 28px;scroll-margin-top:8px}
+#cityControls label{font-size:14px;color:#5d564d}
+#cityControls select{display:block;margin-top:5px;width:100%;min-width:0;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+#cityControls button{padding:10px 6px}
+#cityTitle{font-size:26px}
+#filterNote{font-size:15px;color:var(--red)}
+.method{color:var(--muted);font-size:14px;margin:12px 0 16px}
+#toRed{padding-bottom:14px}
+#cityPeople h3,#cityHistory h3{margin:28px 0 14px}
+.cityList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.cityList button{padding:16px 0;border-top:1px solid var(--line)}
+.cityList strong{margin:0;font-size:21px}
+.cityList p{border:0;padding:0;font-size:14px}
+#cityPeople .placard>span{font-size:14px}
+#cityHistory{margin-bottom:48px}
+.emptyCity{padding:36px 0;text-align:center}
+.dossier{margin:18px 0 22px}
+.dossier small{overflow-wrap:anywhere}
+@media(max-width:950px){
+ #cityIntro{grid-template-columns:48% 52%}
+ .cityList{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #cityControls{gap:10px}
+}
+@media(max-width:700px){
+ header nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0}
+ header nav a{padding:8px 0;font-size:14px}
+ #cityTabs{padding:8px 0}
+ #cityTabs button{flex:1;font-size:19px;padding:10px 0}
+ #cityTabs span{font-size:12px;margin-left:8px}
+ #cityIntro{display:flex;flex-direction:column;width:100%}
+ #cityIntro figure{width:100%;order:-1}
+ #cityIntro img{height:clamp(185px,54vw,264px)}
+ #cityIntro figcaption{font-size:11px;padding:5px}
+ .cityText{width:90%;padding:16px 0 18px}
+ .cityText h1{font-size:36px;display:inline;margin:0}
+ .cityText .eyebrow{float:right;font-size:12px;line-height:43px}
+ .cityText p{font-size:14px;line-height:1.65;margin-top:7px;max-width:none}
+ .cityText button{font-size:13px;margin:10px 14px 0 0}
+ #cityControls{grid-template-columns:1fr 1fr;padding:16px 0;gap:7px 10px}
+ #cityControls label{min-width:0;font-size:13px}
+ #cityControls select{padding:8px 4px;margin-top:2px;font-size:14px}
+ #cityControls button{font-size:14px}
+ #cityTitle{font-size:22px}
+ #filterNote,.method{font-size:13px}
+ .cityList{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .cityList strong{font-size:18px}
+ .cityList p{font-size:13px}
+ #cityPeople .placard>span{font-size:13px}
+}
+@media(max-width:700px){
+ .cityText>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .cityText button{margin:12px 0 0;padding:6px 1px;font-size:12px;border:1px solid #758071;line-height:1.55}
+ .cityText button span{display:block}
+ #cityIntro img{height:clamp(165px,48vw,235px)}
+ .cityText{padding:12px 0 14px}
+}

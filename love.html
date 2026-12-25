@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风云情网 · 中华风云榜</title>
+<link rel="stylesheet" href="fengyun.css"><link rel="stylesheet" href="love.css">
+<script type="module" src="love.mjs"></script></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html"><b>風</b>中华风云榜</a>
+<nav><a href="index.html">历代首页</a><a href="encounters.html#city/yanan">城市群像</a><a href="encounters.html">风云际会</a><a href="love.html" aria-current="page">风云情网</a></nav></div></header>
+<main class="wrap">
+<div class="mast"><div id="tabs"></div><button id="random">⤨ &nbsp;换个故事</button></div>
+<div class="spread">
+<div id="map">
+<div class="kicker" id="edition"></div><h1 id="title"></h1>
+<div id="viewport"><div id="world"></div></div>
+<div class="tools"><span>点头像查关系 · 拖动移图</span><div><button id="minus" aria-label="缩小">−</button><button id="reset">复位</button><button id="plus" aria-label="放大">＋</button></div></div>
+</div>
+<section id="story" aria-live="polite"></section>
+</div>
+<section class="explore"><div><div class="kicker">人物索引</div><h2>他们隔了几层关系？</h2>
+<form id="route"><label>从<select id="from"></select></label><label>到<select id="to"></select></label><button class="solid">查路径</button></form>
+<div id="result" aria-live="polite"></div></div>
+<div><div class="kicker">按直接关联人数排列</div><h2>谁牵出的名字最多？</h2><div id="rank"></div></div></section>
+<details><summary id="counts"></summary><p>仅统计本页收录的人物与直接关系。同胞及同父手足按家系推得，同校、同场和同事关系不代表私交。分幕图按故事累积，头像可查看跨年代关系。缺少可用单人照时用姓氏标记。照片按原始来源署名，拍摄年代与故事年份可能不同。</p><div id="sources"></div></details>
+</main>
+<dialog id="card"></dialog>
+</body></html>
